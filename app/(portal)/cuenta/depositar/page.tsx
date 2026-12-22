@@ -20,11 +20,21 @@ export default async function DepositarPage() {
 
   return (
     <div className="space-y-8">
-      <PageTitle titulo="Depositar" subtitulo="Agrega fondos a tu cuenta desde tu billetera digital." />
+      <PageTitle titulo="Depositar" subtitulo="Agrega fondos a tu cuenta." />
       {!info.success && <Alert tipo="error">{mensajeDeError(info)}</Alert>}
 
       {info.success && !info.activo && (
-        <Alert tipo="info">Los depósitos desde la billetera aún no están habilitados. Contacta a Akallpa.</Alert>
+        <Card>
+          <h2 className="mb-4 font-display text-lg font-semibold text-white">Cómo depositar</h2>
+          {info.instrucciones ? (
+            <p className="whitespace-pre-line text-sm text-slate-300">{info.instrucciones}</p>
+          ) : (
+            <p className="text-sm text-slate-300">Pide a Akallpa la cuenta bancaria para tu depósito y envíales el comprobante.</p>
+          )}
+          <p className="mt-4 text-xs text-slate-500">
+            Tu saldo aparece aquí cuando tesorería registra el depósito. Verifica siempre el número de cuenta directamente con Akallpa.
+          </p>
+        </Card>
       )}
 
       {info.success && info.activo && (

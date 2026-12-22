@@ -52,7 +52,13 @@ export function ContratoCard({ contrato: c, moneda }: { contrato: Contrato; mone
         )}
       </dl>
 
-      {c.en_curso && c.estado !== 'captando' && (
+      {c.en_curso && c.etapa_texto && (
+        <p className="mt-4 text-xs text-slate-400">
+          Etapa del remate: <span className="font-semibold text-white">{c.etapa_texto}</span>
+        </p>
+      )}
+
+      {c.en_curso && !c.etapa_texto && c.estado !== 'captando' && (
         <div className="mt-4">
           <div className="mb-1 flex justify-between text-xs text-slate-400"><span>Avance de obra</span><span>{Math.round(c.avance_pct)}%</span></div>
           <ProgressBar valor={c.avance_pct} etiqueta={`Avance de obra de ${c.nombre}`} />

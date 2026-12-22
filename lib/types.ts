@@ -46,6 +46,21 @@ export interface MiParticipacion {
 
 export type EstadoProyecto = 'captando' | 'en_ejecucion' | 'liquidando' | 'liquidado';
 
+export interface Remate {
+  etapa: string;
+  etapa_texto: string;
+  etapas: { codigo: string; nombre: string }[];
+  fecha_subasta: string | null;
+  precio_base: number | null;
+  garantia: number | null;
+  reserva: number | null;
+  precio_adjudicacion: number | null;
+  gastos_si_pierde: 'gestor' | 'socios';
+  ocupacion: string | null;
+  /** Solo para invitados y participantes. */
+  detalle: { expediente: string | null; juzgado: string | null; partida: string | null; cargas: string | null } | null;
+}
+
 export interface ProyectoResumen {
   id: number;
   nombre: string;
@@ -67,6 +82,8 @@ export interface ProyectoResumen {
   /** Estimación del gestor (no una promesa). `null` = no se muestra. */
   roi_estimado: number | null;
   comision_gestor: number;
+  /** `null` o ausente: el proyecto no es un remate. */
+  remate?: Remate | null;
   /** Solo la cantidad de socios, nunca quiénes son. */
   socios: number;
   tiene_imagen: boolean;
@@ -111,6 +128,7 @@ export interface FacturaLinea {
 }
 
 export interface CierreDetalle {
+  es_remate?: boolean;
   id: number;
   proyecto: string;
   periodo_fin: string;
@@ -173,7 +191,7 @@ export interface RetiroResumen {
 
 /** Datos para depositar desde la app de billetera (`deposito/info`). */
 export type DepositoInfo =
-  | { activo: false }
+  | { activo: false; instrucciones?: string | null }
   | { activo: true; plataforma: string; app_url: string; billetera_vinculada: string | null; moneda: string };
 
 export interface ActualizacionDeposito {
@@ -255,6 +273,8 @@ export interface Contrato {
   /** Liquidado: lo que volvió menos lo aportado (puede ser negativo). En curso: solo la utilidad recibida. */
   resultado: number;
   avance_pct: number;
+  /** Etapa del remate; `null` o ausente si no es un remate. */
+  etapa_texto?: string | null;
   /** Estimación del gestor (no una promesa). Nunca se suma a los totales. */
   roi_estimado: number | null;
   ganancia_estimada: number | null;

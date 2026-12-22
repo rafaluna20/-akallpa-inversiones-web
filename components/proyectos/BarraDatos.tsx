@@ -1,4 +1,4 @@
-import { FaCalendarAlt, FaHardHat, FaMapMarkerAlt, FaUsers } from 'react-icons/fa';
+import { FaCalendarAlt, FaGavel, FaHardHat, FaMapMarkerAlt, FaUsers } from 'react-icons/fa';
 
 import { formatearFecha, formatearPorcentaje } from '@/lib/format';
 import type { ProyectoResumen } from '@/lib/types';
@@ -8,7 +8,9 @@ export function BarraDatos({ proyecto }: { proyecto: ProyectoResumen }) {
   const p = proyecto;
   const datos = [
     { icono: <FaUsers className="text-xl text-purple-400" aria-hidden />, etiqueta: 'Socios', valor: String(p.socios) },
-    { icono: <FaHardHat className="text-xl text-blue-400" aria-hidden />, etiqueta: 'Avance de obra', valor: formatearPorcentaje(p.avance_pct, 0) },
+    p.remate
+      ? { icono: <FaGavel className="text-xl text-blue-400" aria-hidden />, etiqueta: 'Etapa del remate', valor: p.remate.etapa_texto }
+      : { icono: <FaHardHat className="text-xl text-blue-400" aria-hidden />, etiqueta: 'Avance de obra', valor: formatearPorcentaje(p.avance_pct, 0) },
     ...(p.estado === 'captando' && p.fecha_limite
       ? [{ icono: <FaCalendarAlt className="text-xl text-amber-400" aria-hidden />, etiqueta: 'Cierre de captación', valor: formatearFecha(p.fecha_limite) }]
       : []),

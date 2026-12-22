@@ -9,6 +9,7 @@ import { BarraDatos } from '@/components/proyectos/BarraDatos';
 import { CierresLista } from '@/components/proyectos/CierreComponentes';
 import { PanelInversion } from '@/components/proyectos/PanelInversion';
 import { insigniaDeEstado } from '@/components/proyectos/ProyectoCard';
+import { RemateEtapas } from '@/components/proyectos/RemateEtapas';
 import { TableroObra } from '@/components/proyectos/TableroObra';
 import { TabsProyecto } from '@/components/proyectos/TabsProyecto';
 import { Alert, EmptyState } from '@/components/ui/primitives';
@@ -42,7 +43,7 @@ export default async function ProyectoPage({ params }: { params: { id: string } 
   const participa = p.mi_participacion !== null;
   const insignia = insigniaDeEstado(p);
 
-  const pestanas = [
+  const todas = [
     {
       id: 'tablero',
       etiqueta: 'Tablero de obra',
@@ -95,6 +96,14 @@ export default async function ProyectoPage({ params }: { params: { id: string } 
       ),
     },
   ];
+
+  // Un remate no es una obra: en lugar del tablero y del avance se muestran sus etapas.
+  const pestanas = p.remate
+    ? [
+        { id: 'remate', etiqueta: 'Remate', contenido: <RemateEtapas remate={p.remate} moneda={p.moneda} /> },
+        ...todas.filter((t) => t.id !== 'tablero' && t.id !== 'avance'),
+      ]
+    : todas;
 
   return (
     <div className="mx-auto max-w-7xl">

@@ -94,7 +94,14 @@ export function ProyectoCard({ proyecto, variant = 'default' }: { proyecto: Proy
             <span className="text-sm font-bold text-blue-400">{p.socios}</span>
           </div>
           <div className="rounded-xl border border-purple-500/15 bg-purple-500/10 p-2.5 text-center">
-            {p.avance_pct > 0 ? (
+            {p.remate ? (
+              <>
+                <div className="mb-0.5 flex items-center justify-center gap-1">
+                  <span className="text-[9px] font-medium uppercase tracking-wide text-slate-500">Remate</span>
+                </div>
+                <span className="text-[11px] font-bold text-purple-400">{p.remate.etapa_texto}</span>
+              </>
+            ) : p.avance_pct > 0 ? (
               <>
                 <div className="mb-0.5 flex items-center justify-center gap-1">
                   <span className="text-[9px] font-medium uppercase tracking-wide text-slate-500">Obra</span>

@@ -33,7 +33,7 @@ export default async function CierrePage({ params }: { params: { id: string; cie
         <Stat etiqueta="Ventas" valor={formatearMoneda(c.total_ventas, c.moneda)} tono={c.total_ventas > 0 ? 'verde' : undefined} />
         <Stat etiqueta="Costos" valor={formatearMoneda(c.total_costos, c.moneda)} />
         <Stat etiqueta="Resultado" valor={formatearMoneda(c.resultado, c.moneda)} tono={c.resultado >= 0 ? 'verde' : 'rojo'} />
-        <Stat etiqueta="Avance de obra" valor={formatearPorcentaje(c.avance_pct, 0)} />
+        {!c.es_remate && <Stat etiqueta="Avance de obra" valor={formatearPorcentaje(c.avance_pct, 0)} />}
       </section>
 
       {c.notas && (
