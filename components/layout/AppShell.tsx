@@ -14,6 +14,7 @@ interface Props {
   kyc: 'pendiente' | 'verificado' | 'rechazado';
   misProyectos: number;
   oportunidades: number;
+  esGestor?: boolean;
   children: ReactNode;
 }
 
@@ -34,7 +35,7 @@ export function AppShell({ children, ...datos }: Props) {
             <div className="flex-1 overflow-x-hidden p-4 pb-28 lg:p-8">{children}</div>
           </main>
         </div>
-        <BottomNav />
+        <BottomNav esGestor={datos.esGestor} />
       </div>
     </SidebarProvider>
   );

@@ -24,6 +24,7 @@ export default async function PortalLayout({ children }: { children: ReactNode }
       moneda={saldo?.moneda ?? 'PEN'}
       enProyectos={enProyectos}
       kyc={me.kyc}
+      esGestor={Boolean(me.gestora)}
       misProyectos={lista.filter((p) => p.mi_participacion).length}
       oportunidades={lista.filter((p) => p.estado === 'captando' && !p.mi_participacion).length}
     >

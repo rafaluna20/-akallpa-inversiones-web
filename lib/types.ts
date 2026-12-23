@@ -35,6 +35,8 @@ export interface Me {
   kyc: 'pendiente' | 'verificado' | 'rechazado';
   tiene_cuenta_destino: boolean;
   cuentas: Cuenta[];
+  /** Nombre de la gestora que administra este usuario (solo gestores). */
+  gestora?: string | null;
 }
 
 export interface MiParticipacion {

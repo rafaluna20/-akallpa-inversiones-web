@@ -23,10 +23,10 @@ const ETIQUETA_KYC = { verificado: 'Verificada', pendiente: 'Pendiente', rechaza
 const COLOR_KYC = { verificado: 'text-green-400', pendiente: 'text-yellow-400', rechazado: 'text-red-400' } as const;
 
 /** Barra lateral de escritorio: tarjeta del inversionista, accesos rápidos y navegación agrupada. */
-export function Sidebar({ nombre, email, saldo, enProyectos, moneda, kyc, misProyectos, oportunidades }: Props) {
+export function Sidebar({ nombre, email, saldo, enProyectos, moneda, kyc, misProyectos, oportunidades, esGestor }: Props) {
   const pathname = usePathname();
   const { isCollapsed, toggleSidebar } = useSidebar();
-  const grupos = gruposDeNavegacion({ misProyectos, oportunidades });
+  const grupos = gruposDeNavegacion({ misProyectos, oportunidades, esGestor });
   const compacto = (n: number) => formatearMoneda(n, moneda).replace(/\.00$/, '');
 
   return (

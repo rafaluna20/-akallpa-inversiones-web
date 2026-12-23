@@ -1,5 +1,5 @@
 import type { IconType } from 'react-icons';
-import { FaChartLine, FaFileInvoice, FaHome, FaMapMarkedAlt, FaPlus, FaStar, FaWallet } from 'react-icons/fa';
+import { FaChartLine, FaFileInvoice, FaGavel, FaHome, FaMapMarkedAlt, FaPlus, FaStar, FaWallet } from 'react-icons/fa';
 
 export type ColorInsignia = 'green' | 'blue' | 'red' | 'yellow' | 'purple';
 
@@ -19,11 +19,13 @@ export interface GrupoNav {
 export interface ContadoresNav {
   misProyectos: number;
   oportunidades: number;
+  esGestor?: boolean;
 }
 
 /** Grupos de la barra lateral, con la misma estructura que Inversiones Pro. */
-export function gruposDeNavegacion({ misProyectos, oportunidades }: ContadoresNav): GrupoNav[] {
+export function gruposDeNavegacion({ misProyectos, oportunidades, esGestor }: ContadoresNav): GrupoNav[] {
   return [
+    ...(esGestor ? [{ title: 'GESTIÓN', items: [{ name: 'Mis remates', href: '/gestion', icon: FaGavel }] }] : []),
     {
       title: 'INVERSIONES',
       items: [

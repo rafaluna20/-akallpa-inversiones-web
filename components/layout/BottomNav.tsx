@@ -3,7 +3,7 @@
 import clsx from 'clsx';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { FaBuilding, FaHome, FaPlus, FaWallet } from 'react-icons/fa';
+import { FaBuilding, FaGavel, FaHome, FaPlus, FaWallet } from 'react-icons/fa';
 
 import { estaActiva } from './nav';
 
@@ -15,12 +15,13 @@ const ITEMS = [
 ];
 
 /** Barra inferior de móvil. */
-export function BottomNav() {
+export function BottomNav({ esGestor }: { esGestor?: boolean }) {
   const pathname = usePathname();
+  const items = esGestor ? [...ITEMS, { name: 'Gestión', href: '/gestion', icon: FaGavel }] : ITEMS;
   return (
     <nav aria-label="Principal móvil" className="fixed inset-x-0 bottom-0 z-50 border-t border-white/10 bg-slate-900/95 backdrop-blur-xl lg:hidden">
       <ul className="flex items-center justify-around px-4 py-3">
-        {ITEMS.map(({ name, href, icon: Icono }) => {
+        {items.map(({ name, href, icon: Icono }) => {
           const activa = estaActiva(pathname, href);
           return (
             <li key={name}>
