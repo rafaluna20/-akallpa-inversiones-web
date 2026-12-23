@@ -31,6 +31,11 @@ export default async function DepositarPage() {
           ) : (
             <p className="text-sm text-slate-300">Pide a Akallpa la cuenta bancaria para tu depósito y envíales el comprobante.</p>
           )}
+          {info.codigo && (
+            <p className="mt-4 text-sm text-slate-300">
+              Escribe tu código <strong className="font-mono text-white">{info.codigo}</strong> en el concepto de la transferencia.
+            </p>
+          )}
           <p className="mt-4 text-xs text-slate-500">
             Tu saldo aparece aquí cuando tesorería registra el depósito. Verifica siempre el número de cuenta directamente con Akallpa.
           </p>

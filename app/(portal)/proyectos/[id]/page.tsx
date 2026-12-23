@@ -146,6 +146,12 @@ export default async function ProyectoPage({ params }: { params: { id: string } 
             </div>
 
             <BarraDatos proyecto={p} />
+            <p className="flex flex-wrap gap-4 text-sm">
+              <a href={`/reportes/gestora/${p.id}`} className="text-blue-400 underline">Historial de la gestora</a>
+              {p.estado === 'liquidado' && participa && (
+                <a href={`/reportes/cierre/${p.id}`} className="text-blue-400 underline">Reporte de cierre</a>
+              )}
+            </p>
           </section>
 
           <section className="rounded-[20px] border border-[#4b4b4b] bg-[#13161c] p-6 text-gray-100 shadow-md">

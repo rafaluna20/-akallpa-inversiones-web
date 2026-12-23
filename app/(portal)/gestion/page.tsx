@@ -20,6 +20,9 @@ export default async function GestionPage() {
         <Link href="/gestion/nuevo" className="inline-flex rounded-xl bg-blue-600 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-500">
           Nuevo remate
         </Link>
+        <Link href="/reportes/gestora" className="ml-4 text-sm text-blue-400 underline">
+          Ver nuestro historial
+        </Link>
       </p>
       {r.proyectos.length === 0 ? (
         <EmptyState titulo="Aún no tienes remates" descripcion="Crea el primero y envíalo a revisión." />

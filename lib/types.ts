@@ -193,7 +193,7 @@ export interface RetiroResumen {
 
 /** Datos para depositar desde la app de billetera (`deposito/info`). */
 export type DepositoInfo =
-  | { activo: false; instrucciones?: string | null }
+  | { activo: false; instrucciones?: string | null; codigo?: string }
   | { activo: true; plataforma: string; app_url: string; billetera_vinculada: string | null; moneda: string };
 
 export interface ActualizacionDeposito {

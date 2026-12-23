@@ -62,3 +62,11 @@
     scroll-behavior: auto !important;
   }
 }
+
+/* Reportes: al imprimir o guardar como PDF queda solo el contenido, en blanco y negro. */
+@media print {
+  header:not(.reporte header), aside, nav { display: none !important; }
+  body, body * { background: transparent !important; color: #000 !important; border-color: #bbb !important; box-shadow: none !important; }
+  body, html { background: #fff !important; }
+  main, main > div { padding: 0 !important; }
+}

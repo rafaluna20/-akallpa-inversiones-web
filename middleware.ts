@@ -2,7 +2,7 @@ import { NextResponse, type NextRequest } from 'next/server';
 
 import { COOKIE_SESION } from '@/lib/session-cookie';
 
-const RUTAS_PUBLICAS = new Set(['/login']);
+const RUTAS_PUBLICAS = new Set(['/login', '/registro']);
 
 /**
  * Puerta de entrada: sin cookie de sesión solo se ve el login. Esto NO valida el token (eso lo hace cada

@@ -24,7 +24,8 @@ export default async function LoginPage() {
           <LoginForm />
         </Card>
         <p className="mt-6 text-center text-xs text-slate-600">
-          ¿Aún no tienes acceso? Solicítalo a Akallpa: el acceso es por invitación.
+          ¿Aún no tienes acceso?{' '}
+          <a href="/registro" className="text-blue-400 underline">Solicita tu registro</a>.
         </p>
       </div>
     </main>

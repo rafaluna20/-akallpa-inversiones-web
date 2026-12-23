@@ -30,6 +30,9 @@ export default async function MisInversionesPage() {
 
   return (
     <div>
+      <p className="mb-4">
+        <a href="/reportes/cartera" className="text-sm text-blue-400 underline">Ver mi cartera (imprimible)</a>
+      </p>
       <section aria-label="Resumen de mis inversiones" className="mb-10 grid grid-cols-1 gap-4 md:grid-cols-3">
         {[
           { etiqueta: 'Aportado', valor: formatearMonto(aportado, moneda), clase: 'border-blue-500/20 from-blue-500/10 to-blue-600/10 text-blue-400' },

@@ -52,6 +52,12 @@ export default async function DetalleGestionPage({ params }: { params: { id: str
         </Alert>
       ))}
 
+      {p.estado === 'liquidado' && (
+        <p>
+          <a href={`/reportes/cierre/${p.id}`} className="text-blue-400 underline">Ver el reporte de cierre</a>
+        </p>
+      )}
+
       {p.editable ? (
         <>
           <Card><FormularioRemate id={p.id} datos={datos} /></Card>
