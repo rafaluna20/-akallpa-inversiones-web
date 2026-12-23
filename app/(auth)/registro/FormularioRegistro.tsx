@@ -15,6 +15,8 @@ const CAMPOS = [
   ['documento', 'DNI o carné de extranjería', 'text', 'off'],
   ['telefono', 'Teléfono', 'tel', 'tel'],
   ['referido', '¿Quién te invitó?', 'text', 'off'],
+  ['password', 'Contraseña (mínimo 10 caracteres)', 'password', 'new-password'],
+  ['password2', 'Repite la contraseña', 'password', 'new-password'],
 ] as const;
 
 export function FormularioRegistro() {

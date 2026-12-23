@@ -13,7 +13,7 @@ export default function RegistroPage() {
       <div className="w-full max-w-md">
         <Card>
           <h1 className="mb-1 font-display text-2xl font-bold text-white">Solicitar registro</h1>
-          <p className="mb-6 text-sm text-slate-400">Akallpa revisa cada solicitud antes de dar acceso.</p>
+          <p className="mb-6 text-sm text-slate-400">Elige tu contraseña. Podrás ingresar cuando Akallpa apruebe tu cuenta.</p>
           <FormularioRegistro />
         </Card>
         <p className="mt-6 text-center text-sm">
