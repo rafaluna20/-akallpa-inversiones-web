@@ -115,6 +115,32 @@ export interface ProyectoDetalle extends ProyectoResumen {
   capital_minimo: number | null;
   avances: Avance[];
   cierres: CierreResumen[];
+  /** null = no participa (o el servidor es anterior a esta función). */
+  lista_socios?: Socio[] | null;
+  gastos?: GastosProyecto | null;
+}
+
+export interface Socio {
+  nombre: string;
+  monto: number;
+  porcentaje: number;
+  yo: boolean;
+}
+
+export interface Gasto {
+  id: number;
+  fecha: string;
+  categoria: string | null;
+  concepto: string;
+  tercero: string;
+  monto: number;
+  move_id: number | null;
+}
+
+export interface GastosProyecto {
+  lineas: Gasto[];
+  total: number;
+  total_sin_adjudicacion: number;
 }
 
 export interface FacturaLinea {

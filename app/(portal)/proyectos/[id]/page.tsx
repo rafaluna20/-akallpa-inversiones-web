@@ -10,6 +10,7 @@ import { CierresLista } from '@/components/proyectos/CierreComponentes';
 import { PanelInversion } from '@/components/proyectos/PanelInversion';
 import { insigniaDeEstado } from '@/components/proyectos/ProyectoCard';
 import { RemateEtapas } from '@/components/proyectos/RemateEtapas';
+import { ListaGastos, ListaSocios } from '@/components/proyectos/SociosYGastos';
 import { TableroObra } from '@/components/proyectos/TableroObra';
 import { TabsProyecto } from '@/components/proyectos/TabsProyecto';
 import { Alert, EmptyState } from '@/components/ui/primitives';
@@ -42,6 +43,37 @@ export default async function ProyectoPage({ params }: { params: { id: string } 
   const p = r.proyecto;
   const participa = p.mi_participacion !== null;
   const insignia = insigniaDeEstado(p);
+
+  const gastos = p.gastos ?? null;
+  const socios = p.lista_socios ?? null;
+  const pestanasDeSocios = [
+    {
+      id: 'socios',
+      etiqueta: 'Inversores',
+      insignia: p.socios,
+      contenido: socios ? (
+        <ListaSocios socios={socios} moneda={p.moneda} />
+      ) : (
+        <Alert tipo="info">Los nombres y montos de los inversores solo los ven quienes aportaron a este proyecto.</Alert>
+      ),
+    },
+    {
+      id: 'gastos',
+      etiqueta: 'Gastos',
+      insignia: gastos ? gastos.lineas.length : undefined,
+      contenido: gastos ? (
+        <ListaGastos
+          proyectoId={p.id}
+          gastos={gastos}
+          moneda={p.moneda}
+          porcentaje={p.mi_participacion?.porcentaje ?? 0}
+          reserva={p.remate?.reserva ?? null}
+        />
+      ) : (
+        <Alert tipo="info">La lista de gastos y sus comprobantes solo la ven quienes aportaron a este proyecto.</Alert>
+      ),
+    },
+  ];
 
   const todas = [
     {
@@ -98,12 +130,13 @@ export default async function ProyectoPage({ params }: { params: { id: string } 
   ];
 
   // Un remate no es una obra: en lugar del tablero y del avance se muestran sus etapas.
-  const pestanas = p.remate
+  const [principal, ...resto] = p.remate
     ? [
         { id: 'remate', etiqueta: 'Remate', contenido: <RemateEtapas remate={p.remate} moneda={p.moneda} /> },
         ...todas.filter((t) => t.id !== 'tablero' && t.id !== 'avance'),
       ]
     : todas;
+  const pestanas = [principal, ...pestanasDeSocios, ...resto];
 
   return (
     <div className="mx-auto max-w-7xl">
