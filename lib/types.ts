@@ -116,6 +116,7 @@ export interface ProyectoDetalle extends ProyectoResumen {
   avances: Avance[];
   cierres: CierreResumen[];
   /** null = no participa (o el servidor es anterior a esta función). */
+  fotos?: number[];
   lista_socios?: Socio[] | null;
   gastos?: GastosProyecto | null;
 }

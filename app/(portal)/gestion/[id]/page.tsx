@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 
 import { EnviarRevision, FormularioRemate } from '@/components/gestion/FormulariosGestion';
+import { Archivos, Invitados } from '@/components/gestion/PanelesGestion';
 import { Alert, Badge, Card, PageTitle, Stat } from '@/components/ui/primitives';
 import { llamarAutenticado } from '@/lib/auth';
 import { mensajeDeError } from '@/lib/errores';
@@ -19,6 +20,7 @@ export default async function DetalleGestionPage({ params }: { params: { id: str
     return <Alert tipo="error">{mensajeDeError(r)}</Alert>;
   }
   const { proyecto: p, datos, socios, comisiones } = r;
+  const abierto = r.abierto ?? false;
 
   return (
     <div className="space-y-8">
@@ -79,6 +81,28 @@ export default async function DetalleGestionPage({ params }: { params: { id: str
             ))}
           </dl>
         </Card>
+      )}
+
+      {(r.cambios ?? []).map((c) => (
+        <Alert key={c.id} tipo={c.estado === 'aprobado' ? 'exito' : c.estado === 'rechazado' ? 'error' : 'info'}>
+          <strong>Cambio {c.estado}:</strong> {c.motivo}
+          <span className="block whitespace-pre-line">{c.resumen}</span>
+          {c.respuesta && <span className="block">Akallpa: {c.respuesta}</span>}
+        </Alert>
+      ))}
+      {r.puede_pedir_cambio && (
+        <Card>
+          <details>
+            <summary className="cursor-pointer font-semibold text-white">Pedir un cambio de datos (precio, ubicación, fechas…)</summary>
+            <div className="mt-4"><FormularioRemate id={p.id} datos={datos} cambio /></div>
+          </details>
+        </Card>
+      )}
+
+      {r.invitados && <Card><Invitados id={p.id} invitados={r.invitados} abierto={abierto} /></Card>}
+      {r.fotos && <Card><Archivos id={p.id} tipo="foto" archivos={r.fotos} puedeSubir={abierto} puedeQuitar={abierto} /></Card>}
+      {r.documentos && (
+        <Card><Archivos id={p.id} tipo="documento" archivos={r.documentos} puedeSubir={abierto} puedeQuitar={p.editable} /></Card>
       )}
     </div>
   );

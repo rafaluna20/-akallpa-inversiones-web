@@ -178,6 +178,19 @@ export default async function ProyectoPage({ params }: { params: { id: string } 
               </p>
             </div>
 
+            {(p.fotos?.length ?? 0) > 0 && (
+              <ul className="grid grid-cols-2 gap-3 sm:grid-cols-4" aria-label="Fotos del proyecto">
+                {p.fotos!.map((foto, i) => (
+                  <li key={foto}>
+                    <a href={`/api/proyecto-foto?id=${p.id}&foto=${foto}`} target="_blank" rel="noopener noreferrer">
+                      {/* eslint-disable-next-line @next/next/no-img-element -- la imagen se sirve por un route handler autenticado */}
+                      <img src={`/api/proyecto-foto?id=${p.id}&foto=${foto}`} alt={`Foto ${i + 1} de ${p.nombre}`} className="h-28 w-full rounded-xl object-cover" />
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            )}
+
             <BarraDatos proyecto={p} />
             <p className="flex flex-wrap gap-4 text-sm">
               <a href={`/reportes/gestora/${p.id}`} className="text-blue-400 underline">Historial de la gestora</a>

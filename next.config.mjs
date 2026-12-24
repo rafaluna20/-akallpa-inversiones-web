@@ -18,6 +18,8 @@ const csp = [
 const nextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
+  // Fotos y documentos del gestor: hasta 3 MB por archivo (Vercel corta en 4.5 MB).
+  experimental: { serverActions: { bodySizeLimit: '4mb' } },
   async headers() {
     return [
       {

@@ -3,7 +3,8 @@
 import { useFormState } from 'react-dom';
 
 import type { EstadoFormulario } from '@/app/actions/auth';
-import { enviarRevisionAction, guardarRemateAction } from '@/app/actions/gestion';
+import { enviarRevisionAction, guardarRemateAction, pedirCambioAction } from '@/app/actions/gestion';
+import { SelectorUbicacion } from '@/components/gestion/SelectorUbicacion';
 import { Alert } from '@/components/ui/primitives';
 import { SubmitButton } from '@/components/ui/SubmitButton';
 import type { DatosRemate } from '@/lib/gestion';
@@ -35,8 +36,8 @@ function Area({ nombre, etiqueta, valor }: { nombre: string; etiqueta: string; v
   );
 }
 
-export function FormularioRemate({ id, datos }: { id?: number; datos?: DatosRemate }) {
-  const [estado, accion] = useFormState(guardarRemateAction, INICIAL);
+export function FormularioRemate({ id, datos, cambio }: { id?: number; datos?: DatosRemate; cambio?: boolean }) {
+  const [estado, accion] = useFormState(cambio ? pedirCambioAction : guardarRemateAction, INICIAL);
   return (
     <form action={accion} className="space-y-5" noValidate>
       {id && <input type="hidden" name="id" value={id} />}
@@ -70,12 +71,14 @@ export function FormularioRemate({ id, datos }: { id?: number; datos?: DatosRema
             <option value="socios">Los asumen los socios</option>
           </select>
         </label>
+        <SelectorUbicacion latitud={datos?.latitud} longitud={datos?.longitud} />
         <Area nombre="descripcion" etiqueta="Descripción para los inversionistas" valor={datos?.descripcion} />
         <Area nombre="cargas" etiqueta="Cargas y gravámenes" valor={datos?.cargas} />
       </div>
       {estado.error && <Alert tipo="error">{estado.error}</Alert>}
       {estado.ok && <Alert tipo="exito">{estado.mensaje}</Alert>}
-      <SubmitButton>{id ? 'Guardar cambios' : 'Crear borrador'}</SubmitButton>
+      {cambio && <Campo nombre="motivo" etiqueta="Motivo del cambio" requerido />}
+      <SubmitButton>{cambio ? 'Pedir el cambio a Akallpa' : id ? 'Guardar cambios' : 'Crear borrador'}</SubmitButton>
     </form>
   );
 }

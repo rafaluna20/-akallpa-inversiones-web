@@ -31,12 +31,40 @@ export interface DatosRemate {
   comision: number;
   fecha_subasta: string;
   fecha_limite: string;
+  latitud?: number;
+  longitud?: number;
+}
+
+export interface Invitado {
+  id: number;
+  nombre: string;
+  aporto: boolean;
+}
+
+export interface Archivo {
+  id: number;
+  nombre: string;
+  mimetype: string;
+}
+
+export interface Cambio {
+  id: number;
+  motivo: string;
+  resumen: string;
+  estado: 'pendiente' | 'aprobado' | 'rechazado';
+  respuesta: string;
 }
 
 export interface DetalleGestion {
   proyecto: ResumenGestion;
   datos: DatosRemate;
   socios: { nombre: string; aportado: number }[];
+  invitados?: Invitado[];
+  fotos?: Archivo[];
+  documentos?: Archivo[];
+  cambios?: Cambio[];
+  abierto?: boolean;
+  puede_pedir_cambio?: boolean;
   comisiones: { monto: number; estado: 'pendiente' | 'pagada' }[];
 }
 
