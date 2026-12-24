@@ -78,7 +78,7 @@ describe('PanelInversion', () => {
     render(<PanelInversion proyecto={proyecto} />);
     expect(screen.queryByText(/^Seguro$/)).not.toBeInTheDocument();
     expect(screen.queryByText(/^Verificado$/)).not.toBeInTheDocument();
-    expect(screen.getByText('Tesorería confirma cada aporte')).toBeInTheDocument();
+    expect(screen.getByText('Tu aporte entra al instante')).toBeInTheDocument();
   });
 
   test('nunca muestra quiénes son los socios', () => {

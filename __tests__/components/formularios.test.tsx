@@ -1,4 +1,4 @@
-import { act, render, screen, waitFor } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 
 import { ActualizarDepositosForm, AporteForm, LoginForm, RetiroForm } from '@/components/cuenta/Formularios';
 
@@ -69,25 +69,71 @@ describe('AporteForm', () => {
     expect(la).not.toBe(lb);
   });
 
-  test('muestra el error y el éxito devueltos por la acción', () => {
-    estadoSimulado = { error: 'No tienes saldo suficiente para esta operación.' };
-    const { unmount } = render(<AporteForm {...props} />);
-    expect(screen.getByRole('alert')).toHaveTextContent('saldo suficiente');
-    unmount();
-    estadoSimulado = { ok: true, mensaje: 'Solicitud enviada.' };
-    render(<AporteForm {...props} />);
-    expect(screen.getByRole('status')).toHaveTextContent('Solicitud enviada.');
+  const escribir = (texto: string) => fireEvent.change(screen.getByLabelText(/Monto a aportar/), { target: { value: texto } });
+  const continuar = () => fireEvent.click(screen.getByRole('button', { name: 'Continuar' }));
+
+  test('no envía sin revisar: primero muestra el monto y el saldo que quedará', () => {
+    const { container } = render(<AporteForm {...props} />);
+    expect(screen.queryByRole('button', { name: 'Confirmar aporte' })).not.toBeInTheDocument();
+    expect(container.querySelector('button[type="submit"]')).toBeNull();
+    escribir('300');
+    continuar();
+    const resumen = screen.getByRole('region', { name: 'Confirma tu aporte' });
+    expect(resumen).toHaveTextContent(/300[.,]00/);
+    expect(resumen).toHaveTextContent(/1[\s.,\u00a0]?200[.,]00/);
+    expect(screen.getByRole('button', { name: 'Confirmar aporte' })).toHaveAttribute('type', 'submit');
+    expect((container.querySelector('input[name="monto"]') as HTMLInputElement).value).toBe('300');
   });
 
-  test('renueva la llave después de una solicitud exitosa', async () => {
+  test('Enter revisa el monto, no lo envía', () => {
+    render(<AporteForm {...props} />);
+    escribir('300');
+    const noPrevenido = fireEvent.keyDown(screen.getByLabelText(/Monto a aportar/), { key: 'Enter' });
+    expect(noPrevenido).toBe(false);
+    expect(screen.getByRole('button', { name: 'Confirmar aporte' })).toBeInTheDocument();
+  });
+
+  test('el segundo clic de un doble clic no confirma', () => {
+    render(<AporteForm {...props} />);
+    escribir('300');
+    continuar();
+    const boton = screen.getByRole('button', { name: 'Confirmar aporte' });
+    expect(fireEvent.click(boton, { detail: 2 })).toBe(false);
+  });
+
+  test.each([
+    ['abc', /monto válido/],
+    ['0', /monto válido/],
+    ['1500,01', /saldo suficiente/],
+  ])('con %s no deja continuar', (texto, mensaje) => {
+    render(<AporteForm {...props} />);
+    escribir(texto);
+    continuar();
+    expect(screen.getByRole('alert')).toHaveTextContent(mensaje);
+    expect(screen.queryByRole('button', { name: 'Confirmar aporte' })).not.toBeInTheDocument();
+  });
+
+  test('no deja pasar de lo que falta captar', () => {
+    render(<AporteForm {...props} faltante={100} />);
+    escribir('101');
+    continuar();
+    expect(screen.getByRole('alert')).toHaveTextContent(/falta por captar/);
+  });
+
+  test('muestra el error devuelto por la acción', () => {
+    estadoSimulado = { error: 'Tu identidad aún no está verificada.' };
+    render(<AporteForm {...props} />);
+    expect(screen.getByRole('alert')).toHaveTextContent('identidad');
+  });
+
+  test('la llave no cambia mientras el formulario sigue abierto', async () => {
     const { container, rerender } = render(<AporteForm {...props} />);
-    await waitFor(() => expect((container.querySelector('input[name="llave"]') as HTMLInputElement).value).not.toBe(''));
-    const antes = (container.querySelector('input[name="llave"]') as HTMLInputElement).value;
-    estadoSimulado = { ok: true, mensaje: 'Solicitud enviada.' };
-    await act(async () => {
-      rerender(<AporteForm {...props} />);
-    });
-    await waitFor(() => expect((container.querySelector('input[name="llave"]') as HTMLInputElement).value).not.toBe(antes));
+    const llave = () => (container.querySelector('input[name="llave"]') as HTMLInputElement).value;
+    await waitFor(() => expect(llave()).not.toBe(''));
+    const antes = llave();
+    estadoSimulado = { error: 'Se cortó la conexión.' };
+    rerender(<AporteForm {...props} />);
+    expect(llave()).toBe(antes);
   });
 });
 

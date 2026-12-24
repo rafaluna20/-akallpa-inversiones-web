@@ -5,6 +5,13 @@ import { actualizarDepositosAction, crearAporteAction, crearRetiroAction } from 
 import { llamarAutenticado } from '@/lib/auth';
 
 jest.mock('next/cache', () => ({ revalidatePath: jest.fn() }));
+// redirect() de Next corta la ejecución lanzando; aquí lanza el destino para poder comprobarlo.
+jest.mock('next/navigation', () => ({
+  RedirectType: { replace: 'replace' },
+  redirect: jest.fn((url: string, tipo: string) => {
+    throw new Error(`REDIRIGE ${tipo} ${url}`);
+  }),
+}));
 jest.mock('@/lib/auth', () => ({ llamarAutenticado: jest.fn() }));
 
 const llamarMock = llamarAutenticado as jest.MockedFunction<typeof llamarAutenticado>;
@@ -21,16 +28,14 @@ describe('crearAporteAction', () => {
   const datos = { proyectoId: '7', monto: '1 200,50', llave: LLAVE };
 
   test('envía a Odoo el monto ya validado (número), el proyecto y la llave de idempotencia', async () => {
-    llamarMock.mockResolvedValue({ success: true, repetido: false } as never);
-    const r = await crearAporteAction({}, formulario(datos));
+    llamarMock.mockResolvedValue({ success: true, repetido: false, aporte: { id: 31 } } as never);
+    await expect(crearAporteAction({}, formulario(datos))).rejects.toThrow('REDIRIGE replace /comprobante/aporte/31');
     expect(llamarMock).toHaveBeenCalledWith('aporte/crear', { proyecto_id: 7, monto: 1200.5, llave: LLAVE });
-    expect(r.ok).toBe(true);
-    expect(r.mensaje).toContain('Solicitud enviada');
   });
 
-  test('una solicitud repetida se informa como ya registrada', async () => {
-    llamarMock.mockResolvedValue({ success: true, repetido: true } as never);
-    expect((await crearAporteAction({}, formulario(datos))).mensaje).toContain('ya estaba registrada');
+  test('una solicitud repetida lleva al mismo comprobante', async () => {
+    llamarMock.mockResolvedValue({ success: true, repetido: true, aporte: { id: 31 } } as never);
+    await expect(crearAporteAction({}, formulario(datos))).rejects.toThrow('/comprobante/aporte/31');
   });
 
   test.each([
@@ -59,16 +64,15 @@ describe('crearAporteAction', () => {
 });
 
 describe('crearRetiroAction', () => {
-  test('valida y envía el retiro', async () => {
-    llamarMock.mockResolvedValue({ success: true, repetido: false } as never);
-    const r = await crearRetiroAction({}, formulario({ monto: '300', llave: LLAVE }));
+  test('valida, envía el retiro y lleva a su comprobante', async () => {
+    llamarMock.mockResolvedValue({ success: true, repetido: false, retiro: { id: 9 } } as never);
+    await expect(crearRetiroAction({}, formulario({ monto: '300', llave: LLAVE }))).rejects.toThrow('/comprobante/retiro/9');
     expect(llamarMock).toHaveBeenCalledWith('retiro/crear', { monto: 300, llave: LLAVE });
-    expect(r.ok).toBe(true);
   });
 
   test('no acepta un destino enviado por el cliente: solo monto y llave llegan a Odoo', async () => {
-    llamarMock.mockResolvedValue({ success: true, repetido: false } as never);
-    await crearRetiroAction({}, formulario({ monto: '300', llave: LLAVE, cuenta_destino: 'HACKER' }));
+    llamarMock.mockResolvedValue({ success: true, repetido: false, retiro: { id: 9 } } as never);
+    await expect(crearRetiroAction({}, formulario({ monto: '300', llave: LLAVE, cuenta_destino: 'HACKER' }))).rejects.toThrow('REDIRIGE');
     expect(Object.keys(llamarMock.mock.calls[0][1] as object).sort()).toEqual(['llave', 'monto']);
   });
 

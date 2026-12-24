@@ -32,7 +32,7 @@ export default async function AportarPage({ params }: { params: { id: string } }
         <Card>
           <AporteForm proyectoId={p.id} moneda={p.moneda} saldoDisponible={cuenta?.saldo ?? 0} faltante={faltante} />
           <p className="mt-5 border-t border-white/5 pt-4 text-xs text-slate-500">
-            Tu aporte se descuenta de tu saldo disponible cuando tesorería lo confirma. Si aún no tienes saldo, mira cómo
+            Tu aporte se descuenta de tu saldo disponible en el momento en que lo confirmas. Si aún no tienes saldo, mira cómo
             hacerlo en <Link href="/cuenta/depositar" prefetch={false} className="text-blue-400 underline">Depositar</Link>.
           </p>
         </Card>

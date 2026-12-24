@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 
+import { SincronizarSaldo } from '@/components/cuenta/SincronizarSaldo';
 import { AppShell } from '@/components/layout/AppShell';
 import { requerirSesion } from '@/lib/auth';
 import { obtenerEstadoCuenta, obtenerProyectos } from '@/lib/datos';
@@ -28,6 +29,7 @@ export default async function PortalLayout({ children }: { children: ReactNode }
       misProyectos={lista.filter((p) => p.mi_participacion).length}
       oportunidades={lista.filter((p) => p.estado === 'captando' && !p.mi_participacion).length}
     >
+      <SincronizarSaldo />
       {children}
     </AppShell>
   );

@@ -154,7 +154,7 @@ export function PanelInversion({ proyecto }: { proyecto: ProyectoDetalle }) {
       {/* Hechos comprobables, no promesas: cada uno corresponde a algo que el sistema realmente hace. */}
       <ul className="mt-6 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 border-t border-white/5 pt-6 text-xs text-gray-500">
         <li className="flex items-center gap-1"><FaShieldHalved className="text-green-400" aria-hidden /> Conexión cifrada</li>
-        <li className="flex items-center gap-1"><FaCheckCircle className="text-blue-400" aria-hidden /> Tesorería confirma cada aporte</li>
+        <li className="flex items-center gap-1"><FaCheckCircle className="text-blue-400" aria-hidden /> Tu aporte entra al instante</li>
         <li className="flex items-center gap-1"><FaCheckCircle className="text-purple-400" aria-hidden /> Cierres con facturas</li>
       </ul>
     </div>
